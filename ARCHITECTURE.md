@@ -31,14 +31,16 @@ delivery, and unbounded offline history.
                     │                Node process                 │
                     │                                             │
   Browser A ──────► │  HTTP  /api/health, /api/docs, /api/docs/:id │
-  (React + Canvas)  │        PATCH rename, POST create            │
+  (React + Canvas   │        PATCH rename, POST create            │
+   + IndexedDB       │                                             │
+   cache + outbox)   │                                             │
                     │                                             │
                     │  WS    /ws?doc=…&replica=…&name=…            │
   Browser B ──────► │        upgrade → room join → init           │
                     │        op / presence / ping messages        │
                     │                                             │
                     │  rooms: Map<docId, Room>                    │
-                    │    state: DocState    seq: number           │
+                    │    state / seq / maxClock                  │
                     │    clients: Map<replica, Client>            │
                     │    snapshotTimer                            │
                     │                                             │
